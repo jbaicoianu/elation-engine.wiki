@@ -24,5 +24,5 @@ function showMenu() {
 }
 ```
 
-* [Systems](Systems)
-* [Things](Things)
+* [[Systems|Systems]]
+* [[Things|Things]]
