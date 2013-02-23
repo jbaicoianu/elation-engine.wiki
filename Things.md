@@ -1,12 +1,12 @@
 * generic
-  * sector
-  * terrain
-  * vehicle
-    * airplane
-    * car
-    * spaceship
-    * turret
-  * star
-  * planet
-  * building
-  * road
+    * sector
+    * star
+    * planet
+    * terrain
+    * road
+    * building
+    * vehicle
+        * airplane
+        * car
+        * spaceship
+        * turret
