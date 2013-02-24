@@ -1,0 +1,1 @@
+A sector represents any area of space which can hold other things.  Sectors can be configured with a light, a skysphere or skycube, and either a simple ground plane or a [terrain](ThingTerrain).
