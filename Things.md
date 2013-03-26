@@ -5,6 +5,7 @@ The basic game entity in the Elation Engine is the Thing.  All Things inherit fr
 * [generic](Things_Generic)
     * [sector](Things_Sector)
     * [terrain](Things_Terrain)
+    * [player](Things_Player)
 
 
 ## Example game-specific types ##
