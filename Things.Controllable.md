@@ -39,6 +39,19 @@ elation.extend('engine.controllers.AIControllerTurret', function(thing) {
   }
   this.trackAndFire = function(args) {
     if (this.target && this.target.exists && thing.position.distanceTo(this.target.position) < this.thing.range) {
+      var solution = this.thing.getFiringSolution(this.target.position, this.target.velocity);
+
+      var turn_left = solution.angle.yaw < -deadzone,
+          turn_right = solution.angle.yaw > deadzone,
+          pitch_up = solution.angle.pitch < -deadzone,
+          pitch_down = solution.angle.pitch > deadzone,
+          fire = !(turn_left || turn_right || pitch_up || pitch_down);
+
+      this.thing.setAction('turn_left', turn_left);
+      this.thing.setAction('turn_right', turn_right);
+      this.thing.setAction('pitch_up', pitch_up);
+      this.thing.setAction('pitch_down', pitch_down);
+      this.thing.setAction('fire', fire);
     } else {
       this.target = false;
       this.setBehavior("acquire_target");
