@@ -22,9 +22,10 @@ The AI system is currently a simple finite state machine.  When defining an AICo
 Upon creation, the AIController should set its default behavioral state.  This registers the controller with the AI system, and it will start receiving thing_think events.  Each AIController can independently set its current active behavior, and the time at which the next think event should occur.  This allows your AI to adapt its responsiveness to fit the needs of its current state.  For instance, while in the default acquire_target behavior, a turret might only need to think once every 2 seconds.  When a target is acquired, it switches to the track_and_fire behavior and sets its think interval to 20 times per second.  After the target has been destroyed or is out of range, the AI returns to the acquire_target behavior at 2 second intervals.
 
 ```javascript
-elation.extend('engine.controllers.AIControllerTurret', function(thing) {
-  this.thing = thing;
-  this.init = function() {
+elation.component.add('engine.controllers.AIControllerTurret', function() {
+  this.thing = this.args.thing;
+
+  this.initController = function() {
     this.addBehavior("acquire_target", this.acquireTarget, 2000); // every 2 seconds
     this.addBehavior("track_and_fire", this.trackAndFire, 50); // every 50ms = 20 times per second
 
@@ -57,5 +58,5 @@ elation.extend('engine.controllers.AIControllerTurret', function(thing) {
       this.setBehavior("acquire_target");
     }
   }
-});
+}, elation.engine.controllers.AIController);
 ```
