@@ -41,7 +41,7 @@ elation.component.add("engine.things.turret", function() {
     });
     this.defineActions({
       'pitch': this.pitch,
-      'turn': this.turn,
+      'yaw': this.yaw,
       'fire': this.fire
     });
     this.defineEvents({
