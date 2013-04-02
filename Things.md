@@ -29,14 +29,15 @@ elation.component.add("engine.things.turret", function() {
   this.init = function() {
     this.defineProperties({
       'firedelay':       { type: 'integer', default: 2000 },
-      'firespeed':       { type: 'float', default: 150.0 },
       'pitch':           { type: 'angle', default: 0 },
       'yaw':             { type: 'angle', default: 0 },
       'pitchspeed':      { type: 'angle', default: Math.PI / 4 },
       'yawspeed':        { type: 'angle', default: Math.PI / 4 },
       'maxpitchdegrees': { type: 'angle', default: 90 },
       'minpitchdegrees': { type: 'angle', default: -44 },
-      'muzzleoffset':    { type: 'vector3', default: [0,0,0] }
+      'muzzleoffset':    { type: 'vector3', default: [0,0,0] },
+      'muzzlespeed':     { type: 'float', default: 150.0 }
+
     });
     this.defineActions({
       'pitch': this.pitch,
@@ -57,10 +58,11 @@ elation.component.add("engine.things.turret", function() {
     if (value) {
       var bulletargs = {
         position: this.position.clone().add(this.properties.turret.muzzleoffset),
-        velocity: 
+        velocity: this.localToWorld(new THREE.Vector3(0,0,-this.properties.muzzlespeed))
       };
-      // spawn new bullet, passing false for the third argument makes it parent to the world
+      // spawn new bullet, passing false for the third argument makes it parent to the world instead of the owner
       var bullet = this.spawnThing('turret_bullet', bulletargs, false);
+      this.playSound('fire');
     }
   }
 });
