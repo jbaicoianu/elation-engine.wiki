@@ -60,7 +60,7 @@ elation.component.add("engine.things.turret", function() {
         position: this.position.clone().add(this.properties.turret.muzzleoffset),
         velocity: this.localToWorld(new THREE.Vector3(0,0,-this.properties.muzzlespeed))
       };
-      // spawn new bullet, passing false for the third argument makes it parent to the world instead of the owner
+      // spawn new bullet, passing false for third argument makes it child of world instead of owner
       var bullet = this.spawnThing('turret_bullet', bulletargs, false);
       this.playSound('fire');
     }
