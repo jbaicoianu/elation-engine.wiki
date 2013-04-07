@@ -2,25 +2,25 @@ The basic game entity in the Elation Engine is the Thing.  Everything in your ga
 
 
 ## Core Thing Types ##
-* [generic](Things_Generic)
-    * [sector](Things_Sector)
-    * [terrain](Things_Terrain)
+* [generic](Things.Generic)
+    * [sector](Things.Sector)
+    * [terrain](Things.Terrain)
     * [controllable](Things.Controllable)
 
 
 ## Example game-specific types ##
 
 * celestial
-    * [star](Things_Star)
-    * [planet](Things_Planet)
-    * [blackhole](Things_Blackhole)
-* [road](Things_Road)
-* [building](Things_Building)
-* [vehicle](Things_Vehicle)
-   * [airplane](Things_VehicleAirplane)
-    * [car](Things_VehicleCar)
-    * [spaceship](Things_VehicleSpaceship)
-    * [turret](Things_VehicleTurret)
+    * [star](Things.Star)
+    * [planet](Things.Planet)
+    * [blackhole](Things.Blackhole)
+* [road](Things.Road)
+* [building](Things.Building)
+* [vehicle](Things.Vehicle)
+   * [airplane](Things.VehicleAirplane)
+    * [car](Things.VehicleCar)
+    * [spaceship](Things.VehicleSpaceship)
+    * [turret](Things.VehicleTurret)
 
 
 ## Example Thing ##
