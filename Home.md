@@ -2,7 +2,7 @@ The Elation Engine is a lightweight framework for developing 3d world simulation
 
 * [[Systems|Systems]]
 * [[Things|Things]]
-* [[Getting Started||GettingStarted]]
+* [[Getting Started]]
 
 ```javascript
 var engine = new elation.engine.loop("test");
