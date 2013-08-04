@@ -1,7 +1,7 @@
 The Elation Engine is a lightweight framework for developing 3d world simulations using HTML5 and JavaScript.
 
-* [[Systems|Systems]]
-* [[Things|Things]]
+* [[Systems]]
+* [[Things]]
 * [[Getting Started]]
 
 ```javascript
