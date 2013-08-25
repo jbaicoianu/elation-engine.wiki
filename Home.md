@@ -10,8 +10,8 @@ var engine = elation.engine.create("websoccer", ["physics", "render", "controls"
   var field = engine.systems.world.spawn("soccerfield", "playground");
 
   // Spawn players
-  var player1 = field.spawn("player", "player1", {position: field.getPlayerPosition(1)});
-  var player2 = field.spawn("player", "player2", {position: field.getPlayerPosition(2)});
+  var player1 = field.spawn("player", "player1", {position: field.getPlayerPosition(1), playernum: 1});
+  var player2 = field.spawn("player", "player2", {position: field.getPlayerPosition(2), playernum: 2});
 
   // Define goals
   var goal1 = field.spawn("goal", "goal1", {position: field.getGoalPosition(1), owner: player1});
