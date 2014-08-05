@@ -7,10 +7,12 @@ cd elation
 # initialize it for web usage
 ./elation web init
 
-# add Elation Engine as a submodule
+# add Elation Engine and Cyclone Physics as submodules
 git submodule add https://github.com/jbaicoianu/elation-engine.git components/engine
-# enable the engine component
+git submodule add https://github.com/jbaicoianu/cyclone-physics-js.git components/physics
+# enable the components
 ./elation component enable engine
+./elation component enable physics
 
 # now symlink the elation/htdocs directory somewhere within your webroot
 cd /var/www
