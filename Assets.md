@@ -8,34 +8,43 @@ An `Asset` defines a specific resource.  The following types of Assets should be
 
 ### AssetModel
  * src: URL to load model from
- * license: the licensing associated with this content
+ * license: the license associated with this content
  * type: Collada, FBX, OBJ, JSON, STL, etc.
 
 ### AssetGeometry
  * src: URL to load geometry from
- * license: the licensing associated with this content
+ * license: the license associated with this content
 
-### AssetTexture
- * src: URL to load texture from
- * license: the licensing associated with this content
+### AssetImage
+ * src: URL to load image from
+ * license: the license associated with this content
+
+### AssetMaterial
+ * type: basic, lambert, phong, shader
+ * color
+ * shininess
+ * map
+ * normalMap
+ * specularMap
+ * license: the license associated with this content
 
 ### AssetScript
  * src: URL to load script from
- * license: the licensing associated with this content
+ * license: the license associated with this content
 
 ### AssetThing
  * src: URL to load thing definition from
- * license: the licensing associated with this content
+ * license: the license associated with this content
 
 ### AssetShader
  * vertex: URL to load vertex shader from
  * fragment: URL to load fragment shader from
- * license: the licensing associated with this content
+ * license: the license associated with this content
 
 ### AssetSound
  * src: URL to load sound from
  * loop
- * license: the licensing associated with this content
+ * license: the license associated with this content
 
 # AssetPack
 A collection of any number of related `Asset` objects.  
