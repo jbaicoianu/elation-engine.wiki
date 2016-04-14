@@ -8,8 +8,8 @@ cd elation
 ./elation web init
 
 # add Elation Engine and Cyclone Physics as submodules
-git submodule add https://github.com/jbaicoianu/elation-engine.git components/engine
-git submodule add https://github.com/jbaicoianu/cyclone-physics-js.git components/physics
+git clone https://github.com/jbaicoianu/elation-engine.git components/engine
+git clone https://github.com/jbaicoianu/cyclone-physics-js.git components/physics
 # enable the components
 ./elation component enable engine
 ./elation component enable physics
