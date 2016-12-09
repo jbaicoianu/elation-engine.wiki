@@ -67,6 +67,9 @@ Here's a list of base names which controllers should try to map to as much as ma
     ]
 }
 ```
+
+Here's how we map the physical buttons to these names:
+```
 {
   "name": "Oculus Touch (Left)",
   "model": "controllers/oculus/touch-left.gltf",
