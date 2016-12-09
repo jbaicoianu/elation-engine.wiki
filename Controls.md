@@ -1,4 +1,4 @@
-== Application Actions ==
+# Application Actions
 Elation Engine supports a system for mapping actions to input events in a generic fashion.  Applications define named actions, such as "move_forwards", "turn_left", "jump", "shoot", etc. and then the input handling system can bind these to any input device.
 
 When writing your app, you can create any number of control contexts, which can be activated and deactivated on the fly.  For instance, you might define a control context for your game's menu system which is always active, and then you have a set of contexts for objects which your player controls in-game, like a vehicle or a turret.  The game's menu system context would always be active, but the other contexts could be enabled or disabled depending on where the player is and what they're interacting with.
@@ -22,7 +22,7 @@ When writing your app, you can create any number of control contexts, which can 
       elation.events.bind(mycar, 'player_leave', function() { controls.deactivateContext('player_vehicle'); });
 ```
 
-== Controller Definitions ==
+# Controller Definitions
 In order to support a wide variety of controller types, we'll need to be able to define mappings which can be applied for different controller types.  Some examples of different types of controllers:
 
  * XBox 360/One (gamepad)
@@ -131,7 +131,7 @@ Here's how we map the physical buttons to these names:
 }
 ```
 
-== Bindings ==
+# Bindings
 Now that we have a set of actions that the game exposes, and a set of controllers that the engine understands, all we need is a simple config to bind them together.  The game developer should provide a default config, and then users should be able to override that config either through an interface or by loading an external file/URL.  Controller config overrides should be stored in localStorage.
 
 ```
