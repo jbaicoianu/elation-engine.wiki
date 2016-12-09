@@ -74,6 +74,8 @@ Here's how we map the physical buttons to these names:
   "name": "Oculus Touch (Left)",
   "model": "controllers/oculus/touch-left.gltf",
   "identifier": "Oculus Touch (Left)",
+  "hasPosition": true,
+  "hasOrientation": true,
   "bindings": {
     "axes": {
       "Left_Stick_X": 0,
@@ -92,6 +94,8 @@ Here's how we map the physical buttons to these names:
   "name": "Oculus Touch (Right)",
   "model": "controllers/oculus/touch-right.gltf",
   "identifier": "Oculus Touch (Right)",
+  "hasPosition": true,
+  "hasOrientation": true,
   "bindings": {
     "axes": {
       "Right_Stick_X": 0,
@@ -103,6 +107,25 @@ Here's how we map the physical buttons to these names:
       "Right_Stick_Button": 1,
       "Right_Trigger0": 2,
       "Right_Trigger1": 3
+    }
+  }
+},
+{
+  "name": "Oculus Remote",
+  "model": "controllers/oculus/remote.gltf",
+  "identifier": "Oculus Remote",
+  "hasPosition": false,
+  "hasOrientation": false,
+  "bindings": {
+    "axes": {
+    },
+    "buttons" : {
+      "A_Button": 0,
+      "B_Button": 1,
+      "DPad_Up": 2,
+      "DPad_Down": 3,
+      "DPad_Left": 4,
+      "DPad_Right": 5
     }
   }
 }
