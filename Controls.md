@@ -5,14 +5,14 @@ When writing your app, you can create any number of control contexts, which can 
 
 ```
       var client_state = controls.addContext('client', {
-        'load_url': [ 'keyboard_tab', elation.bind(this, this.showLoadURL) ],
-        'show_menu': [ 'keyboard_esc', elation.bind(this, this.showMenu) ]
+        'load_url': { onpress: elation.bind(this, this.showLoadURL) },
+        'show_menu': { onpress: elation.bind(this, this.showMenu) }
       });
       var vehicle_state = controls.addContext('player_vehicle', {
-        'steer_left': [ 'keyboard_a', elation.bind(this, this.updateControls) ],
-        'steer_right': [ 'keyboard_a', elation.bind(this, this.updateControls) ],
-        'accelerate': [ 'keyboard_w', elation.bind(this, this.updateControls) ],
-        'brake': [ 'keyboard_s', elation.bind(this, this.updateControls) ]
+        'steer_left': { onpress: elation.bind(this, this.updateControls) },
+        'steer_right': { onpress: elation.bind(this, this.updateControls) },
+        'accelerate': { onpress: elation.bind(this, this.updateControls) },
+        'brake': { onpress: elation.bind(this, this.updateControls) }
       });
       controls.activateContext('client');
 
