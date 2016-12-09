@@ -131,6 +131,35 @@ Here's how we map the physical buttons to these names:
 }
 ```
 
+== Bindings ==
+Now that we have a set of actions that the game exposes, and a set of controllers that the engine understands, all we need is a simple config to bind them together.  The game developer should provide a default config, and then users should be able to override that config either through an interface or by loading an external file/URL.  Controller config overrides should be stored in localStorage.
 
+```
+{
+  "Left_Stick_X": "move_sideways",
+  "Left_Stick_Y": "move_forward",
+  "Right_Stick_X": "look_yaw",
+  "Right_Stick_Y": "look_pitch",
+  "Right_Trigger0": "fire_weapon",
+  "Right_Trigger1": "grab_right",
+  "Left_Trigger1": "grab_left",
+  "Button_A": "jump",
+  "Button_B": "reload",
+
+  "Keyboard_W": "move_forward",
+  "Keyboard_A": "move_left",
+  "Keyboard_S": "move_back",
+  "Keyboard_D": "move_right",
+  "Keyboard_Ctrl": "fire_weapon",
+  "Keyboard_Space": "jump",
+  "Keyboard_R": "reload",
+  "Keyboard_S": "move_back",
+  "Keyboard_D": "move_right",
+
+  "Mouse_Button0": "fire_weapon",
+  "Mouse_X": "look_yaw",
+  "Mouse_Y": "look_pitch",
+}
+```
 
 
