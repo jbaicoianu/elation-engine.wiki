@@ -9,3 +9,5 @@ Models are loaded using a pool of workers.  The number of workers is determined 
 Inside the model loader worker script, we first determine whether the content is gzipped.  If it is, we inflate it and pass it on to the next step, otherwise the raw data is passed on to a function which determines the content type.  Based on this content type, we then pass it on to the model-specific loader - OBJ, glTF, FBX, DAE, etc.  Each of these loaders maps to the underlying THREE.Loader, so again, each of those implementations has its own performance characteristics and memory usage patterns - some are more optimized than others.
 
 Once the loader has done its job, we usually end up with a THREE.Object3D containing the whole hierarchy of objects represented by the model we've just loaded.  We need to transfer this back to the main thread - here's one place where we get into trouble though.  The easiest way to get this whole hierarchy from our worker thread back to our main thread is by serializing it to JSON, but it turns out that's very inefficient.  
+
+![Debugger showing memory and CPU usage of a 3d model loading in a worker](https://i.imgur.com/xHQDdUi.png)
