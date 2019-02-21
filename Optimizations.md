@@ -92,7 +92,7 @@ After making this change, we profile again.
 The same asset now loads in 37ms, and only uses 6.7mb of memory to do so, with only a single GC pass.  Hooray!  After making this change, all rooms we tried loaded noticeably faster - this change affects all model types, not just glTF.  This change is a big win across the board.
 
 ### FBX models
-FBX loading seems to be a bit of a degenerate case, the FBX loader regularly takes multiple seconds to parse models and uses 100mb of ram and triggering hundreds of gc events when loading an 18.8mb model.
+FBX loading seems to be a bit of a degenerate case, the FBX loader regularly takes multiple seconds to parse models and uses 100mb of ram, triggering hundreds of GC events when loading an 18.8mb model.
 ![Debug profile of CPU/memory usage for FBX model loader](https://i.imgur.com/ERMqtPE.png)
 Most of the GC seems to be triggered in the genFace() function, which is using what looks like a fairly unoptimized method of building vertex data lists:
 ```javascript
