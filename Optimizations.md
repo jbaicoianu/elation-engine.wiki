@@ -87,3 +87,6 @@ Now that we've made this change, we can also remove the remapping step - now ins
           postMessage({message: 'error', id: job.id, data: d.toString()});
         });
 ```
+After making this change, we profile again.
+![CPU and memory usage for loading glTF asset, after fix](https://i.imgur.com/brM0hMl.png)
+The same asset now loads in 37ms, and only uses 6.7mb of memory to do so, with only a single GC pass.  Hooray!  Model assets now load noticably faster - this change affects all model types, not glTF.  This change is a big win across the board.
