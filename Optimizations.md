@@ -21,3 +21,69 @@ Here we see the CPU and memory usage of a worker that's loading 8.3mb of geometr
  * From here, we take the JSON object and do a little bit of postprocessing on it.  We replace simple JavaScript arrays containing geometry data with TypedArrays where it makes sense - Float32Array, Int32Array, etc.  In theory this makes it more efficient for us to transfer the data back to the main thread, but since we're doing this as an extra stp on the end, it ends up costing us another 310ms.
 
 So ignoring the time we spent downloading the .bin file (or at least waiting for the browser's download cache to give it to us), the total time spent in the worker to load this model is about 3 seconds of actual CPU processing time.  Of this, 2.8 seconds is wasted in inefficient serialization.  On top of the excess CPU usage and wall-clock time, we balloon the memory up from about 6.7MB up to about 26MB during the serialization process, triggering several GC passes in the process.  We can clearly do better!
+
+It turns out the fix for this is pretty simple, and highly effective.  Looking into the toJSON() function, it turns out that serializing the Object3Ds themselves is pretty quick, and almost all of the time is spent in ```THREE.BufferGeometry```'s ```.toJSON()``` which encodes the actual geometry data.  The way this function works is by using Array.slice() to clone the TypedArrays used internally by ```THREE.BufferGeometry``` / WebGL in general.  This gives us a regular old non-typed JavaScript array,  containing a copy of all the values that make up the geometry.  While this is necessary if we were truly outputting JSON, in our case it would actually be preferable to use the TypedArrays directly.
+
+As an experiment, we tried overriding this function inside of our assetloader worker.  JavaScript makes this easy - we clone the function from the original implementation (https://github.com/mrdoob/three.js/blob/dev/src/core/BufferGeometry.js#L952-L1074), and tweak it slightly:
+
+```javascript
+      THREE.BufferGeometry.prototype.toJSON = function() {
+
+        ...
+
+        data.data = { attributes: {} };
+
+        var index = this.index;
+
+        if ( index !== null ) {
+
+          data.data.index = {
+            type: index.array.constructor.name,
+            array: index.array
+          };
+
+        }
+
+        var attributes = this.attributes;
+
+        for ( var key in attributes ) {
+
+          var attribute = attributes[ key ];
+
+          data.data.attributes[ key ] = {
+            itemSize: attribute.itemSize,
+            type: attribute.array.constructor.name,
+            array: attributes.array,
+            normalized: attribute.normalized
+          };
+
+        }
+
+        ...
+        return data;
+      };
+```
+
+Now that we've made this change, we can also remove the remapping step - now instead of creating new TypedArrays, we just make a list of transferrable objects, so we can pass that a the second argument to ```postMessage()```:
+
+```javascript
+        this.parse(modeldata, job).then(function(data) {
+          var transferrables = [];
+          // Buld a list of ArrayBuffers that can be transferred to the main thread, to avoid memory copies
+          try {
+            if (data.geometries) {
+              for (var i = 0; i < data.geometries.length; i++) {
+                var geo = data.geometries[i];
+                for (var k in geo.data.attributes) {
+                  transferrables.push(geo.data.attributes[k].array.buffer);
+                }
+              }
+            }
+            postMessage({message: 'finished', id: job.id, data: data}, transferrables);
+          } catch (e) {
+            postMessage({message: 'error', id: job.id, data: e.toString()});
+          }
+        }, function(d) {
+          postMessage({message: 'error', id: job.id, data: d.toString()});
+        });
+```
