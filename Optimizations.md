@@ -1,4 +1,4 @@
-This page is intended to be a general running discussion of places with known hot-spots which could be optimized, as part of a deep dive into optimizing both memory usage, load times, and general runtime performance.
+This page is intended to be a general running discussion of places with known hot-spots which could be optimized, as part of a deep dive into optimizing memory usage, load times, and general runtime performance.
 
 # Asset Loading
 All asset loading is handled by Elation Engine's asset manager.  This system is responsible for fetching files from any number of storage backends (commonly HTTP, but also data URIs, File objects, or distributed filesystems like DAT and IPFS).  Assets are fetched asynchronously by the assetdownloader, then handed off to loaders by type (image, model, video, audio, etc).  Each one has their own performance characteristics which need to be considered separately.
