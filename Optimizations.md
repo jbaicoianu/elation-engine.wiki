@@ -89,7 +89,37 @@ Now that we've made this change, we can also remove the remapping step - now ins
 ```
 After making this change, we profile again.
 ![CPU and memory usage for loading glTF asset, after fix](https://i.imgur.com/brM0hMl.png)
-The same asset now loads in 37ms, and only uses 6.7mb of memory to do so, with only a single GC pass.  Hooray!  After making this change, all rooms we tried loaded noticeably faster - this change affects all model types, not glTF.  This change is a big win across the board.
+The same asset now loads in 37ms, and only uses 6.7mb of memory to do so, with only a single GC pass.  Hooray!  After making this change, all rooms we tried loaded noticeably faster - this change affects all model types, not just glTF.  This change is a big win across the board.
+
+### FBX models
+FBX loading seems to be a bit of a degenerate case, the FBX loader regularly takes multiple seconds to parse models and uses 100mb of ram and triggering hundreds of gc events when loading an 18.8mb model.
+![Debug profile of CPU/memory usage for FBX model loader](https://i.imgur.com/ERMqtPE.png)
+Most of the GC seems to be triggered in the genFace() function, which is using what looks like a fairly unoptimized method of building vertex data lists:
+```javascript
+		// Generate data for a single face in a geometry. If the face is a quad then split it into 2 tris
+		genFace: function ( buffers, geoInfo, facePositionIndexes, materialIndex, faceNormals, faceColors, faceUVs, faceWeights, faceWeightIndices, faceLength ) {
+
+			for ( var i = 2; i < faceLength; i ++ ) {
+
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ 0 ] ] );
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ 1 ] ] );
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ 2 ] ] );
+
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ ( i - 1 ) * 3 ] ] );
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ ( i - 1 ) * 3 + 1 ] ] );
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ ( i - 1 ) * 3 + 2 ] ] );
+
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ i * 3 ] ] );
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ i * 3 + 1 ] ] );
+				buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ i * 3 + 2 ] ] );
+
+                                ...
+```
+
+This continues for several other attributes, with about 60 separate calls to .push() across several different arrays.  This is an inefficient way of building these arrays, since push() will cause the JS engine to dynamically reallocate the underlying array under the hood.  It would be much more efficient if we knew the size of the arrays ahead of time and preallocated them to the right size.  Combine multiple push calls into a single call does help marginally, but there are greater gains to be had here.
+
+Another thing to look into is that genBuffers() is called numerous times, seemingly repeating parsing of the same attributes tens of times.  We should investigate whether this is intentional or not.
+
 
 ## Images
 Now that we've got our models loading more efficiently, it's time to look at image loading.  We know that loading a lot of images is one of the quickest route to crashing mobile browsers, so the cleaner we can get this working, the better.  We want to make maximum use of browser features like createImageBitmap when available, and we want to minimize the work that's done in the main thread.  We also have to be wary of texImage2D calls blocking the GPU as the texture is uploaded, and we should probably clean up after ourselves on the CPU side once we no longer need the image data there.
